@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello World Multiverse - Docker Welcome App</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Style Sheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=1.0.1">
+</head>
+<body>
+    <!-- Background glow elements -->
+    <div class="background-glow bg-glow-blue"></div>
+    <div class="background-glow bg-glow-pink"></div>
+    <div class="background-glow bg-glow-green"></div>
+
+    <div class="app-container">
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="header-logo-group">
+                <span class="docker-icon">🐳</span>
+                <h1>Docker Welcome App</h1>
+            </div>
+            <div class="status-badge" id="container-status">
+                <span class="status-dot green-pulse"></span>
+                <span class="status-text">Docker Container: RUNNING</span>
+            </div>
+        </header>
+
+        <!-- INTRO HERO -->
+        <section class="hero-section">
+            <h2 class="hero-title">Hello World <span class="gradient-text">Multiverse</span></h2>
+            <p class="hero-subtitle">Explore the universe of "Hello World" scripts, local translations, and learn how this entire application is built, compiled, and containerized with Docker.</p>
+        </section>
+
+        <!-- NAVIGATION TABS -->
+        <nav class="tab-navigation">
+            <button class="tab-btn active" data-tab="code-universe">
+                <span class="btn-icon">💻</span> Code Universe
+            </button>
+            <button class="tab-btn" data-tab="global-greetings">
+                <span class="btn-icon">🌍</span> Global Greetings
+            </button>
+            <button class="tab-btn" data-tab="docker-shipyard">
+                <span class="btn-icon">🏗️</span> Docker Shipyard
+            </button>
+        </nav>
+
+        <!-- TAB CONTENT: CODE UNIVERSE -->
+        <main class="tab-content active" id="code-universe">
+            <div class="grid-two-cols">
+                <!-- Control Panel & IDE -->
+                <div class="ide-container card">
+                    <div class="ide-header">
+                        <div class="window-controls">
+                            <span class="dot dot-red"></span>
+                            <span class="dot dot-yellow"></span>
+                            <span class="dot dot-green"></span>
+                        </div>
+                        <div class="editor-tab-title">main_playground</div>
+                    </div>
+                    <div class="ide-body">
+                        <div class="language-selector-wrapper">
+                            <label for="lang-select">Choose Language:</label>
+                            <select id="lang-select">
+                                <!-- Populated dynamically by JS -->
+                            </select>
+                        </div>
+                        <div class="code-area-container">
+                            <div class="line-numbers">
+                                <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
+                            </div>
+                            <pre class="code-display"><code id="code-output">Loading...</code></pre>
+                        </div>
+                        <div class="ide-footer">
+                            <div class="language-details">
+                                <span class="meta-label">Creator:</span> <span id="lang-creator">...</span>
+                            </div>
+                            <button id="run-btn" class="action-btn run-btn">
+                                <span class="icon">▶</span> Run Code
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Info and Terminal -->
+                <div class="terminal-container">
+                    <!-- Bio Panel -->
+                    <div class="card bio-card">
+                        <h3>Language Biography</h3>
+                        <p id="lang-bio" class="bio-text">Loading details about the selected programming language...</p>
+                        <p class="philosophy-text"><em>Philosophy:</em> <span id="lang-philosophy">...</span></p>
+                    </div>
+
+                    <!-- Retro Terminal -->
+                    <div class="terminal card">
+                        <div class="terminal-header">
+                            <span class="terminal-title">bash - session</span>
+                            <span class="terminal-refresh" id="clear-terminal" title="Clear Terminal">🔄</span>
+                        </div>
+                        <div class="terminal-body" id="terminal-screen">
+                            <div class="terminal-row system-msg">Welcome to the interactive code runner. Select a language and click 'Run Code'.</div>
+                            <div class="terminal-row prompt-row"><span class="prompt-symbol">$</span><span class="cursor"></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- TAB CONTENT: GLOBAL GREETINGS -->
+        <main class="tab-content" id="global-greetings">
+            <div class="greetings-header">
+                <h3>International Translations</h3>
+                <p>Click on any country tile to explore the translation pronunciation and historical context of 'Hello, World!'.</p>
+            </div>
+            
+            <div class="greetings-layout">
+                <!-- Translation Cards Grid -->
+                <div class="greetings-grid" id="greetings-grid-container">
+                    <!-- Loaded dynamically -->
+                </div>
+
+                <!-- Display Reader Panel -->
+                <div class="greeting-detail-card card" id="active-greeting-panel">
+                    <div class="flag-large" id="detail-flag">🇺🇸</div>
+                    <h2 class="detail-greeting" id="detail-text">Hello, World!</h2>
+                    <div class="pronunciation-box">
+                        <span class="sound-icon" id="speak-btn">🔊</span>
+                        <span class="pronunciation-text" id="detail-phonetic">/həˈloʊ wɜːrld/</span>
+                    </div>
+                    <div class="detail-meta">
+                        <div class="meta-item">
+                            <strong>Language:</strong> <span id="detail-lang">English</span>
+                        </div>
+                        <div class="meta-item detail-fact">
+                            <strong>Historical Fact:</strong>
+                            <p id="detail-fact-text">The default starting phrase for programmers, popularized by Brian Kernighan in the C programming book (1978).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- TAB CONTENT: DOCKER SHIPYARD -->
+        <main class="tab-content" id="docker-shipyard">
+            <div class="grid-two-cols">
+                <!-- Dockerfile Builder View -->
+                <div class="card dockerfile-card">
+                    <div class="dockerfile-header">
+                        <span class="dockerfile-title">🐳 Dockerfile (Container Blueprint)</span>
+                        <span class="dockerfile-status">PRODUCTION READY</span>
+                    </div>
+                    <div class="dockerfile-body" id="dockerfile-steps-container">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Interactive Info panel -->
+                <div class="docker-explanation-wrapper">
+                    <!-- Explain Card -->
+                    <div class="card docker-explain-card" id="docker-step-explainer">
+                        <div class="explain-icon" id="explain-icon">📦</div>
+                        <h3 id="explain-title">Select a Dockerfile line</h3>
+                        <p id="explain-desc" class="explain-desc">Click on any highlight block of the Dockerfile on the left to see what it does, how layers are cached, and why it is essential for the application bundle.</p>
+                    </div>
+
+                    <!-- Flow Diagram -->
+                    <div class="card flow-diagram-card">
+                        <h3>Host vs. Container Map</h3>
+                        <div class="diagram-grid">
+                            <div class="diagram-node node-host">
+                                <span class="node-title">External User</span>
+                                <span class="node-sub">Port 8080 (Browser)</span>
+                            </div>
+                            <div class="diagram-arrow">➔</div>
+                            <div class="diagram-node node-port">
+                                <span class="node-title">Port Mapping</span>
+                                <span class="node-sub">8080 : 5000</span>
+                            </div>
+                            <div class="diagram-arrow">➔</div>
+                            <div class="diagram-node node-container">
+                                <span class="node-title">Docker Container</span>
+                                <span class="node-sub">Flask App (Port 5000)</span>
+                            </div>
+                        </div>
+                        <p class="diagram-caption">Request flow: Docker maps incoming traffic on host port 8080 directly to port 5000 inside the isolated container filesystem.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="app-footer">
+            <p>Made for learning Docker Hub deployment. Check out the <a href="#docker-shipyard" id="footer-docker-link">Docker Shipyard</a> for instructions.</p>
+            <p class="footer-version">Flask Backend v1.0 • Running inside Slim Debian Image</p>
+        </footer>
+    </div>
+
+    <!-- Script File -->
+    <script src="{{ url_for('static', filename='script.js') }}?v=1.0.1"></script>
+</body>
+</html>
